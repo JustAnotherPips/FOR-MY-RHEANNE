@@ -2,6 +2,8 @@
 
 A mobile scrapbook with 14 photos. Tap a print to open it or start with **Open scrapbook**. The song starts on arrival or on the first tap if the browser requires it. Tap the music note to pause or resume, even while reading the letter or viewing a full photo. When browser storage is available, a pause lasts through reloads in the same tab. Tap both capybaras one after the other for a surprise.
 
+The five opening notes appear on each fresh load. The Dec 29 choice advances the date card. The questions are playful and provide no access control. From the cover, **Read my letter** opens the message directly. The sealed envelope remains available after the photos.
+
 ## Add your words
 
 Open [memories.js](memories.js) and choose Edit. Keep the punctuation around each value. Type between each pair of backticks.

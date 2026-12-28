@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <title>One Month of Us ♡</title>
   <link rel="icon" href="assets/heart.svg">
-  <link rel="stylesheet" href="album.css?v=music2">
+  <link rel="stylesheet" href="album.css?v=hello1">
   <link rel="preload" href="assets/friends.webp" as="image">
   <link rel="preload" href="assets/title.webp" as="image">
 </head>
@@ -35,6 +35,10 @@
 <div id="drift" aria-hidden="true"></div>
 <header class="tools">
   <button id="home" class="tool" aria-label="Back to cover" hidden><svg><use href="#book"/></svg><span>Cover</span></button>
+  <button id="coverLetter" class="tool" aria-haspopup="dialog" hidden>
+    <span class="little-envelope" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+    Read my letter
+  </button>
   <div class="right">
     <button class="tool" id="mailButton" aria-label="Open the letter" hidden><svg><use href="#mail"/></svg></button>
     <button class="tool" id="gridButton" aria-label="See all photos" hidden><svg><use href="#gallery"/></svg></button>
@@ -45,7 +49,59 @@
 </header>
 <audio id="song" src="assets/sailor-song.mp3" preload="metadata" loop></audio>
 <main>
- <section id="cover" class="view" aria-labelledby="coverTitle">
+ <section id="intro" class="view" aria-label="A surprise from Matt">
+   <div class="notes" data-card="0">
+     <div class="peek" aria-hidden="true">
+       <span class="theo"><span class="sticker"></span></span>
+       <svg class="between"><use href="#sketch"/></svg>
+       <span class="mina"><span class="sticker"></span></span>
+       <svg class="shine"><use href="#star"/></svg>
+       <svg class="shine"><use href="#star"/></svg>
+     </div>
+     <div class="noteStack">
+       <article class="note" id="introNote">
+         <span class="tape" aria-hidden="true"></span>
+         <div class="stepHearts" aria-hidden="true">
+           <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
+         </div>
+         <div class="question">
+           <h2 tabindex="-1"><span>Are you</span> Rheanna Mae Lapuz?</h2>
+           <div class="answers">
+             <button class="mainButton" data-next>Yes, it’s me!</button>
+             <button class="softButton" id="notHer">No</button>
+           </div>
+           <p class="reply" role="status"></p>
+         </div>
+         <div class="question" hidden>
+           <h2 tabindex="-1"><span>What date is</span> our monthsary?</h2>
+           <div class="answers dates">
+             <button class="calendar"><span>Dec</span> 27</button>
+             <button class="calendar" data-next><span>Dec</span> 29</button>
+             <button class="calendar"><span>Dec</span> 31</button>
+           </div>
+           <p class="reply" role="status"></p>
+         </div>
+         <div class="question" hidden>
+           <h2 tabindex="-1">Do you love me?</h2>
+           <div class="answers loveChoices">
+             <button id="loveYes" class="mainButton" data-next>Yes <svg aria-hidden="true"><use href="#heart"/></svg></button>
+             <button class="softButton" id="loveNo">No</button>
+           </div>
+           <p class="reply" role="status"></p>
+         </div>
+         <div class="question" hidden>
+           <h2 tabindex="-1">iloveyoutoo <span class="signed">from Matt <svg aria-hidden="true"><use href="#sketch"/></svg></span></h2>
+           <div class="answers"><button class="mainButton" data-next>Continue</button></div>
+         </div>
+         <div class="question" hidden>
+           <h2 tabindex="-1"><span>I made this for you mahbaby</span> Happy monthsary <span>iloveyouuuuu</span></h2>
+           <div class="answers"><button class="mainButton" data-next><svg aria-hidden="true"><use href="#book"/></svg>Open your gift</button></div>
+         </div>
+       </article>
+     </div>
+   </div>
+ </section>
+ <section id="cover" class="view" aria-labelledby="coverTitle" hidden>
    <div class="composition">
     <div class="heading">
       <div class="eyebrow"><i></i><svg><use href="#heart"/></svg>Our first monthsary<svg><use href="#heart"/></svg><i></i></div>
@@ -151,6 +207,6 @@
 <div id="hearts" aria-hidden="true"></div><div id="status" role="status"></div>
 <noscript>Open this scrapbook with JavaScript enabled.</noscript>
 <script src="memories.js"></script>
-<script src="album.js?v=music2"></script>
+<script src="album.js?v=hello1"></script>
 </body>
 </html>

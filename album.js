@@ -14,7 +14,7 @@
     "10":"A selfie under a bright light", "11":"A close-up together at night",
     "12":"A little pink star on her cheek", "13":"A candid photo together", "14":"Sitting together under the flowers"
   };
-  let active = "cover", index = 0, timer = 0, running = false, dragging = false, animation, zoomAnimation;
+  let active = "intro", index = 0, timer = 0, running = false, dragging = false, animation, zoomAnimation;
   let sealTimer, toastTimer, lastTouch = 0, heartBeat = 0;
   const song = $("song"), viewer = $("viewer"), letter = $("letter");
   const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
@@ -32,7 +32,7 @@
   };
   const pad = n => String(n).padStart(2,"0");
   $("date").textContent = data.date;
-  $("mailButton").hidden = $("envelope").hidden = !hasLetter;
+  $("envelope").hidden = !hasLetter;
   $("letterBody").textContent = data.letter;
   $("signature").textContent = data.signature;
   $("endingTitle").textContent = hasLetter ? "A letter for you" : "One Month of Us";
@@ -130,6 +130,55 @@
     document.addEventListener("click", firstTap, true);
     playMusic();
   }
+  // A playful opening sequence. Nothing typed, stored or sent.
+  const cards = all("#intro .question");
+  const notes = $("intro").querySelector(".notes");
+  const stamps = all(".stepHearts svg");
+  let card = 0, tries = 0;
+  function presentCard() {
+    notes.dataset.card = card;
+    cards.forEach((el,i) => el.hidden = i !== card);
+    stamps.forEach((el,i) => el.classList.toggle("filled",i <= card));
+    if (card > 0) {
+      window.scrollTo(0,0);
+      cards[card].querySelector("h2").focus({preventScroll:true});
+    }
+    anim($("introNote"), [
+      {opacity:0,transform:"translateY(18px) scale(.9) rotate(-3deg)"},
+      {opacity:1,transform:"translateY(0) scale(1) rotate(0)"}
+    ], {duration:390,easing:"cubic-bezier(.22,.79,.33,1.21)"});
+    if (card >= 3) pop(notes.querySelector(".between"),card === 3 ? 32 : 15);
+  }
+  function reply(button, text) {
+    const message = cards[card].querySelector(".reply");
+    message.textContent = text;
+    anim(message,[{opacity:.3,scale:.89},{opacity:1,scale:1}],{duration:260});
+    anim(button,[{translate:"-4px"},{translate:"5px"},{translate:"-3px"},{translate:"0"}],{duration:220});
+  }
+  all("#intro [data-next]").forEach(button => button.onclick = () => {
+    if (active !== "intro" || !cards[card].contains(button)) return;
+    if (card === cards.length-1) {
+      show("cover");
+      revealCover();
+      return;
+    }
+    card++;
+    presentCard();
+  });
+  $("notHer").onclick = () => reply($("notHer"),"Psst… para kay Rheanna ’to!");
+  all("#intro .calendar:not([data-next])").forEach(button => button.onclick = () => {
+    reply(button,button === cards[1].querySelector(".calendar") ? "Two days later, mahbaby!" : "Two days earlier, mahbaby!");
+  });
+  const teasing = ["Are you sure?", "Sure na sure?", "As in, final answer na?", "Kahit konti lang?", "Baka napindot lang?", "Last na… sure ka?", "Isa pa nga, mahbaby!"];
+  $("loveNo").onclick = () => {
+    reply($("loveNo"),teasing[tries % teasing.length]);
+    tries++;
+    const positions = ["9px -13px","-7px 13px","10px 10px","-6px -10px"];
+    if (!reduced.matches) $("loveNo").style.transform = "translate("+positions[(tries-1)%positions.length].replace(" ",",")+")";
+    $("loveYes").style.scale = 1 + Math.min(tries,5)*.04;
+    anim(notes.querySelector(".theo"),[{rotate:"0deg"},{rotate:"-13deg"},{rotate:"0deg"}],{duration:420});
+  };
+  presentCard();
   function show(name){
     clearTimeout(sealTimer);
     $("envelope").classList.remove('unsealed');
@@ -138,7 +187,8 @@
     all('.view').forEach(e=>e.hidden=(e.id!==name));
     $("home").hidden=name==='cover';
     $("gridButton").hidden=name==='cover'||name==='contact';
-    $("mailButton").hidden=!hasLetter||name==='end';
+    $("mailButton").hidden=!hasLetter||name==='end'||name==='cover';
+    $("coverLetter").hidden=!hasLetter||name!=='cover';
     window.scrollTo(0,0);
     const view=$(name);
     anim(view,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
@@ -263,11 +313,16 @@
   $("forward").onclick=()=>{stop();step(1)};
   $("returnPage").onclick=()=>openPage(index);
   $("mailButton").onclick=()=>show('end');
+  function showLetter(){
+    letter.showModal();
+    letter.scrollTop=0;
+  }
+  $("coverLetter").onclick=showLetter;
   function readOrReplay(){
     if(!hasLetter){openPage(0);autoplay();return;}
     if($("envelope").classList.contains("unsealed"))return;
     $("envelope").classList.add("unsealed");pop($("envelope"),17);
-    sealTimer=setTimeout(()=>{letter.showModal();letter.scrollTop=0},reduced.matches?0:520);
+    sealTimer=setTimeout(showLetter,reduced.matches?0:520);
   }
   $("lastAction").onclick=$("envelope").onclick=readOrReplay;
   $("fold").onclick=()=>letter.close();
@@ -315,7 +370,7 @@
   swipes($("deck"),$("page"),step);
   swipes(viewer.querySelector('.full'),viewer.querySelector('.full'),moveFull);
   document.addEventListener('keydown',e=>{
-    if(letter.open)return;
+    if(letter.open||active==='intro')return;
     if(['ArrowRight','ArrowLeft'].includes(e.key)){
       const dir=e.key==='ArrowRight'?1:-1;
       if(viewer.open)moveFull(dir);
@@ -323,7 +378,8 @@
     }
     if(e.key==='Escape'&&!viewer.open&&active!=='cover')active==='contact'?openPage(index):show('cover');
   });
-  if (!reduced.matches) {
+  function revealCover() {
+    if (reduced.matches) return;
     all('.print').forEach((el,i)=>anim(el,[{opacity:0,scale:.8,translate:'0 22px'},{opacity:1,scale:1,translate:'0'}],{duration:550,delay:[160,250,30][i],fill:'backwards',easing:'cubic-bezier(.2,.9,.32,1.18)'}));
     all('#cover .pal').forEach((el,i)=>anim(el,[{opacity:0,scale:.65,translate:'0 22px'},{opacity:1,scale:1,translate:'0'}],{duration:490,delay:390+105*i,fill:'backwards',easing:'cubic-bezier(.2,.9,.32,1.24)'}));
   }
