@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe6e4">
+  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>One Month of Us ♡</title>
+  <link rel="icon" href="assets/heart.svg">
+  <link rel="stylesheet" href="album.css">
+  <link rel="preload" href="assets/friends.webp" as="image">
+  <link rel="preload" href="assets/title.webp" as="image">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <symbol id="heart" viewBox="0 0 32 32"><path d="M16 29C13 25 1 18 1 9.5C1 .4 12-1 16 8C21-2 31 1.2 31 9C31 17.5 20.5 24.5 16 29Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="star" viewBox="0 0 32 36"><path d="M16 1Q16.5 16 31 18Q17 19 16 35Q14 20 1 18Q15 16 16 1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="sketch" viewBox="0 0 74 70"><path d="M38 63C21 54 0 33 6 16C11 1 31 5 36 29C47-6 72 5 67 24C63 39 46 51 34 66" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2.8 2 4.5V19Q7 17.5 12 20.5Q17 17.5 22 19V4.5Q16 2.8 12 6V20.5"/><path d="M5 8Q7 7.5 9 8.5M5 11Q7 10.5 9 11.5M15 8.5Q17 7.5 19 8M15 11.5Q17 10.5 19 11"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V5L20 2.8V15M9 8.5L20 6.3"/><ellipse cx="6.1" cy="17.8" rx="3.1" ry="2.6" transform="rotate(-18 6 18)" fill="currentColor"/><ellipse cx="17" cy="15.5" rx="3.1" ry="2.6" transform="rotate(-18 17 15)" fill="currentColor"/></symbol>
+  <symbol id="gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7M3 18l6.5-6.5M21 18l-6.5-6.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5V19M17 5V19" stroke-width="4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+  <symbol id="rays" viewBox="0 0 42 44"><path d="M34 5L40 17M10 11L27 22M5 36L23 32" stroke="currentColor" stroke-linecap="round" stroke-width="4" fill="none"/></symbol>
+  <symbol id="pointer" viewBox="0 0 80 50"><path d="M76 39C57 54 29 44 34 30C38 18 52 32 37 35Q17 38 6 6M3 18L6 4L18 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+<div class="gingham" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div class="lace top" aria-hidden="true"></div><div class="lace bottom" aria-hidden="true"></div>
+<div id="drift" aria-hidden="true"></div>
+<header class="tools">
+  <button id="home" class="tool" aria-label="Back to cover" hidden><svg><use href="#book"/></svg><span>Cover</span></button>
+  <div class="right">
+    <button class="tool" id="mailButton" aria-label="Open the letter" hidden><svg><use href="#mail"/></svg></button>
+    <button class="tool" id="gridButton" aria-label="See all photos" hidden><svg><use href="#gallery"/></svg></button>
+    <button class="tool" id="musicButton" aria-label="Play Sailor Song" aria-pressed="false">
+      <svg><use href="#music"/></svg><span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+    </button>
+  </div>
+</header>
+<audio id="song" src="assets/sailor-song.mp3" preload="metadata" loop></audio>
+<main>
+ <section id="cover" class="view" aria-labelledby="coverTitle">
+   <div class="composition">
+    <div class="heading">
+      <div class="eyebrow"><i></i><svg><use href="#heart"/></svg>Our first monthsary<svg><use href="#heart"/></svg><i></i></div>
+      <h1 id="coverTitle"><img src="assets/title.webp" alt="One Month of Us" draggable="false"></h1>
+    </div>
+    <div id="scene">
+      <div class="marks" aria-hidden="true">
+        <svg class="doodle d1"><use href="#sketch"/></svg>
+        <svg class="doodle d2"><use href="#heart"/></svg>
+        <svg class="doodle d3"><use href="#sketch"/></svg>
+        <svg class="doodle d4"><use href="#star"/></svg>
+        <svg class="doodle d5"><use href="#star"/></svg>
+        <svg class="doodle d6"><use href="#star"/></svg>
+        <svg class="doodle d7"><use href="#star"/></svg>
+        <svg class="doodle d8"><use href="#rays"/></svg>
+        <svg class="doodle d9"><use href="#rays"/></svg>
+      </div>
+      <div id="fan">
+        <button class="print side leftPrint" data-photo="07" aria-label="Open the night photo"><span class="tape"></span><span class="window"><img src="photos/07.webp" alt="Together under the city lights" fetchpriority="high" draggable="false"></span></button>
+        <button class="print side rightPrint" data-photo="02" aria-label="Open the close-up"><span class="tape"></span><span class="window"><img src="photos/02.webp" alt="A close-up, cheek to shoulder" fetchpriority="high" draggable="false"></span></button>
+        <button class="print middle" data-photo="01" aria-label="Open the café photo">
+          <span class="tape"></span><span class="window"><img src="photos/01.webp" alt="A mirror photo at the café" fetchpriority="high" draggable="false"></span>
+          <span class="date" id="date"></span>
+        </button>
+      </div>
+      <button class="pal theo" data-pal="theo" aria-label="Say hi to Theo in his strawberry scarf">
+        <span class="sticker"></span><span class="tag">Theo<svg><use href="#pointer"/></svg></span>
+      </button>
+      <button class="pal mina" data-pal="mina" aria-label="Say hi to Mina with her turtle backpack">
+        <span class="sticker"></span><span class="tag">Mina<svg><use href="#pointer"/></svg></span>
+      </button>
+    </div>
+    <div class="cta">
+      <svg class="ray"><use href="#rays"/></svg>
+      <button class="mainButton" id="openBook"><svg><use href="#book"/></svg>Open scrapbook</button>
+      <svg class="ray"><use href="#rays"/></svg>
+    </div>
+   </div>
+ </section>
+ <section id="reader" class="view" aria-label="Scrapbook" hidden>
+   <div class="album">
+    <div class="albumBar">
+     <h2 id="albumTitle">Our photos</h2>
+     <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div id="deck" tabindex="0" role="group" aria-label="Photo pages. Swipe or use left and right keys.">
+      <div class="paperBase"></div><div class="paperBase"></div>
+      <article id="page">
+        <span class="tape"></span>
+        <button id="enlarge" aria-label="View full photo">
+          <span id="frame"></span><span class="expand"><svg><use href="#expand"/></svg></span>
+        </button>
+        <div id="writing"><h3 id="pageTitle"></h3><p id="pageNote"></p></div>
+        <svg class="tiny"><use href="#sketch"/></svg>
+      </article>
+    </div>
+    <nav class="turns" aria-label="Photo controls">
+      <button id="back" class="textButton">Previous</button>
+      <button id="auto" class="tool" aria-label="Play slideshow" aria-pressed="false"><svg><use href="#play"/></svg></button>
+      <button id="forward" class="textButton">Next</button>
+    </nav>
+    <div class="roll" id="roll" aria-label="Photo strip"></div>
+   </div>
+ </section>
+ <section id="contact" class="view" hidden aria-label="All photos">
+  <div class="wall">
+   <h2>Our photos</h2>
+   <div id="tiles"></div>
+   <button class="mainButton" id="resume"><svg><use href="#book"/></svg>Resume scrapbook</button>
+  </div>
+ </section>
+ <section id="end" class="view" aria-label="Last page" hidden>
+  <div class="ending">
+    <div class="eyebrow"><i></i><svg><use href="#heart"/></svg>Our first monthsary<svg><use href="#heart"/></svg><i></i></div>
+    <h2 id="endingTitle">One Month of Us</h2>
+    <button id="envelope" hidden aria-label="Break the heart seal and read the letter">
+      <span class="flap"></span><span class="seal"><svg><use href="#heart"/></svg></span>
+    </button>
+    <div class="pair">
+      <button class="pal theo" data-pal="theo" aria-label="Tap Theo"><span class="sticker"></span></button>
+      <button class="pal mina" data-pal="mina" aria-label="Tap Mina"><span class="sticker"></span></button>
+      <svg><use href="#heart"/></svg>
+    </div>
+    <button class="mainButton" id="lastAction"></button>
+    <button class="textButton" id="returnPage">Back to photos</button>
+  </div>
+ </section>
+</main>
+<dialog id="viewer" aria-label="Full photo">
+  <button class="tool close" aria-label="Close full photo"><svg><use href="#close"/></svg></button>
+  <div class="full"></div>
+  <nav class="turns" aria-label="Full photo controls">
+   <button data-step="-1" class="textButton">Previous</button><span id="fullCount"></span><button data-step="1" class="textButton">Next</button>
+  </nav>
+</dialog>
+<dialog id="letter" aria-label="Letter">
+  <button class="tool close" aria-label="Close letter"><svg><use href="#close"/></svg></button>
+  <article class="stationery">
+   <svg><use href="#sketch"/></svg><p id="letterBody"></p><p id="signature"></p>
+   <button class="textButton" id="fold">Fold letter</button>
+  </article>
+</dialog>
+<div id="hearts" aria-hidden="true"></div><div id="status" role="status"></div>
+<noscript>Open this scrapbook with JavaScript enabled.</noscript>
+<script src="memories.js"></script>
+<script src="album.js"></script>
+</body>
+</html>
