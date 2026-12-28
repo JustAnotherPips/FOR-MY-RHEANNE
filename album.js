@@ -14,7 +14,6 @@
     "10":"A selfie under a bright light", "11":"A close-up together at night",
     "12":"A little pink star on her cheek", "13":"A candid photo together", "14":"Sitting together under the flowers"
   };
-  let soundChosen = false;
   let active = "cover", index = 0, timer = 0, running = false, dragging = false, animation, zoomAnimation;
   let sealTimer, toastTimer, lastTouch = 0, heartBeat = 0;
   const song = $("song"), viewer = $("viewer"), letter = $("letter");
@@ -78,17 +77,59 @@
     }
     lastTouch=pal.dataset.pal;heartBeat=t;
   });
-  function toggleMusicUI() {
-    $("musicButton").setAttribute('aria-pressed',String(!song.paused));
-    $("musicButton").setAttribute('aria-label',song.paused?'Play Sailor Song':'Pause Sailor Song');
+  // Keep one track and one preference across the cover, photo viewer and letter.
+  const musicKey = 'one-month-of-us:music-off';
+  const musicButton = $("musicButton");
+  for (const dialog of [viewer, letter]) {
+    const button = musicButton.cloneNode(true);
+    button.removeAttribute("id");
+    dialog.querySelector(".close").after(button);
   }
-  song.onplay=song.onpause=toggleMusicUI;
-  $("musicButton").onclick=async()=>{
-    soundChosen=true;
-    if(!song.paused){song.pause();return;}
-    try{await song.play();pop($("musicButton"),4)}
-    catch{toggleMusicUI();$("status").textContent="Couldn’t play the track. Tap to retry.";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("status").textContent="",2900)}
-  };
+  const controls = all(".song-control");
+  function syncMusic() {
+    for (const button of controls) {
+      button.setAttribute("aria-pressed", String(!song.paused));
+      button.setAttribute("aria-label", song.paused ? "Play Sailor Song" : "Pause Sailor Song");
+    }
+  }
+  function stopWaiting() {
+    document.removeEventListener("click", firstTap, true);
+  }
+  async function playMusic(button) {
+    try {
+      await song.play();
+      if (button && !song.paused) pop(button, 4);
+    } catch (error) {
+      // A blocked load is expected on phones. A quick pause also cancels play().
+      if (button && error.name !== "AbortError") {
+        $("status").textContent = "Couldn’t play the song. Tap the music note to retry.";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("status").textContent = "", 2900);
+      }
+    }
+    syncMusic();
+  }
+  function firstTap(event) {
+    if (!event.isTrusted || musicButton.contains(event.target)) return;
+    stopWaiting();
+    if (song.paused) playMusic();
+  }
+  song.onplaying = stopWaiting;
+  song.onplay = song.onpause = song.onerror = syncMusic;
+  controls.forEach(button => button.onclick = () => {
+    stopWaiting();
+    const turnOff = !song.paused;
+    if (turnOff) song.pause();
+    else playMusic(button);
+    syncMusic();
+    try { sessionStorage.setItem(musicKey, turnOff ? "yes" : "no"); } catch {}
+  });
+  let mutedByChoice = false;
+  try { mutedByChoice = sessionStorage.getItem(musicKey) === "yes"; } catch {}
+  if (!mutedByChoice) {
+    document.addEventListener("click", firstTap, true);
+    playMusic();
+  }
   function show(name){
     clearTimeout(sealTimer);
     $("envelope").classList.remove('unsealed');
@@ -177,7 +218,6 @@
     if(!viewer.open && scrollY>20)window.scrollTo(0,0);
   }
   function openPage(i){
-    if(active==="cover"&&!soundChosen)$("musicButton").click();
     const direction=i<index?-1:1;
     if(active!=='reader')show('reader');
     stop();index=i;render(direction);

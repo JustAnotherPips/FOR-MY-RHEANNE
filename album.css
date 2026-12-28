@@ -26,7 +26,8 @@ img{display:block;width:100%;-webkit-user-drag:none;user-select:none}
 .tool svg{width:22px;height:22px}
 .tool span:not(.wave){font-size:.95rem}
 #home{padding:0 15px}
-#musicButton[aria-pressed="true"]{background:var(--berry);color:var(--paper);border-color:var(--berry);padding:0 14px}
+.song-control[aria-pressed="true"]{background:var(--berry);color:var(--paper);border-color:var(--berry);padding:0 14px}
+dialog .song-control{position:fixed;z-index:2;top:calc(var(--safe) + 6px);right:76px}
 .wave{display:none;align-items:center;height:21px;gap:2px}.wave b{width:2px;height:80%;background:currentColor;border-radius:2px;animation:beat .6s ease-in-out infinite alternate}.wave b:nth-child(2){animation-delay:-.42s}.wave b:nth-child(3){animation-delay:-.23s}.wave b:nth-child(4){animation-delay:-.5s}
 [aria-pressed="true"] .wave{display:flex}
 @keyframes beat{to{height:16%}}
@@ -221,7 +222,7 @@ dialog[open]{display:flex;flex-direction:column;position:fixed;inset:0;width:100
 }
 @media(max-width:375px){
  #home{padding:0 12px}.right{gap:6px}
- #musicButton[aria-pressed=true]{padding:0 10px}
+ .song-control[aria-pressed=true]{padding:0 10px}
 }
 @media(max-width:345px){
  #home span{display:none}

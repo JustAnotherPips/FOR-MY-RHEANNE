@@ -1,6 +1,6 @@
 # One Month of Us
 
-A mobile scrapbook with 14 photos. Tap a print to open it or start with **Open scrapbook**. The music note plays or pauses the track. Tap both capybaras one after the other for a surprise.
+A mobile scrapbook with 14 photos. Tap a print to open it or start with **Open scrapbook**. The song starts on arrival or on the first tap if the browser requires it. Tap the music note to pause or resume, even while reading the letter or viewing a full photo. When browser storage is available, a pause lasts through reloads in the same tab. Tap both capybaras one after the other for a surprise.
 
 ## Add your words
 
